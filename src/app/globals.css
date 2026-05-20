@@ -100,23 +100,22 @@ main {
 
 @keyframes hero-fade {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .hero-enter {
-  animation: hero-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 1;
+  animation: hero-fade 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-enter-delay-1 { animation-delay: 0.1s; opacity: 0; }
-.hero-enter-delay-2 { animation-delay: 0.22s; opacity: 0; }
-.hero-enter-delay-3 { animation-delay: 0.34s; opacity: 0; }
-.hero-enter-delay-4 { animation-delay: 0.46s; opacity: 0; }
+.hero-enter-delay-1 { animation-delay: 0.08s; }
+.hero-enter-delay-2 { animation-delay: 0.16s; }
+.hero-enter-delay-3 { animation-delay: 0.24s; }
+.hero-enter-delay-4 { animation-delay: 0.32s; }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-on-scroll,

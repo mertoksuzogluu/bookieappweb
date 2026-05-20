@@ -16,6 +16,7 @@ interface ButtonProps {
   className?: string;
   onClick?: () => void;
   type?: "button" | "submit";
+  external?: boolean;
 }
 
 const variants: Record<ButtonVariant, string> = {
@@ -39,6 +40,7 @@ export function Button({
   className = "",
   onClick,
   type = "button",
+  external = false,
 }: ButtonProps) {
   const base =
     "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] px-6 py-3.5 text-sm font-semibold tracking-wide transition-all duration-200 min-h-[48px]";
@@ -47,7 +49,12 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link
+        href={href}
+        className={classes}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+      >
         {children}
       </Link>
     );

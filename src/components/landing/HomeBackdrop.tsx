@@ -16,7 +16,7 @@ export function HomeBackdrop({ children }: { children: ReactNode }) {
         <div className="absolute inset-0 bg-ivory/78 backdrop-blur-md" />
         <div className="absolute inset-0 bg-gradient-to-b from-evergreen/15 via-ivory/90 to-ivory" />
       </div>
-      {children}
+      <div className="relative z-10">{children}</div>
     </div>
   );
 }

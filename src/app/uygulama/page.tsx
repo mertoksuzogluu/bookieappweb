@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { AppPreviewSection } from "@/components/landing/AppPreviewSection";
+import { AppScreensShowcase } from "@/components/landing/AppScreensShowcase";
 
 export const metadata: Metadata = {
   title: "Uygulama — Bookie App",
   description:
-    "Bookie App ile premium mekânlarda rezervasyon. İsteğe bağlı Bookie Pay ile indirim fırsatları.",
+    "Bookie App ile premium mekânlarda rezervasyon, sadakat ve Bookie Pay.",
 };
 
 export default function UygulamaPage() {
   return (
     <>
-      <PageBanner overline="Bookie App" title="Mobil deneyim" />
-      <section className="py-12 md:py-16">
+      <PageBanner
+        overline="Bookie App"
+        title="Mobil deneyim"
+        description="Keşfet, rezervasyon ve sadakat — tek uygulamada."
+      />
+      <section className="overflow-x-clip py-12 md:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
-          <AppPreviewSection hideHeader />
+          <AppScreensShowcase />
         </div>
       </section>
     </>

@@ -7,8 +7,8 @@ export function HeroSection() {
   return (
     <section className="relative px-5 pb-10 pt-20 md:px-8 md:pb-14 md:pt-24 lg:px-10">
       <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-8">
-          <GlassPanel variant="light" className="p-7 md:p-9">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.22fr_0.78fr] lg:gap-6 xl:grid-cols-[1.32fr_0.68fr]">
+          <GlassPanel variant="light" className="p-7 md:p-9 lg:pr-12 xl:pr-14">
             <p className="hero-enter hero-enter-delay-1 text-xs font-medium uppercase tracking-[0.14em] text-evergreen/75">
               Bookie App
             </p>

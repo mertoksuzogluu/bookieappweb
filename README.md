@@ -15,11 +15,24 @@ npm install
 npm run dev:clean
 ```
 
-Önbellek hatası (`Cannot find module './964.js'`) görürseniz:
+Önbellek hatası (`Cannot find module './964.js'`) veya **stilsiz sayfa** (sadece siyah metin, mavi linkler) görürseniz:
+
+```bash
+npm run dev:fresh
+```
+
+veya:
 
 ```bash
 npm run clean && npm run dev
 ```
+
+**Stilsiz sayfa neden olur?**
+
+1. `.next` önbelleği bozulmuş — sunucu CSS dosyasını üretemez veya 500 hatası verir.
+2. HTML dosyası doğrudan açılmış (`file://` veya `.next/server/app/index.html`) — `/_next/static/css/...` yolları çalışmaz.
+
+Her zaman **http://localhost:3000** adresini kullanın.
 
 ## Sayfalar
 

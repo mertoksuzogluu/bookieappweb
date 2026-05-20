@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV_LINKS, ROUTES } from "@/lib/constants";
+import { APP_STORE_URL, NAV_LINKS, ROUTES } from "@/lib/constants";
 import { Button } from "./Button";
 import { Logo } from "./Logo";
 
@@ -36,7 +36,15 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden sm:block">
+        <div className="hidden items-center gap-2 sm:flex">
+          <Button
+            href={APP_STORE_URL}
+            variant="primary"
+            external
+            className="!min-h-[40px] !px-5 !py-2 !text-sm"
+          >
+            Uygulamayı indir
+          </Button>
           <Button
             href={ROUTES.partner}
             variant="outline-light"
@@ -87,7 +95,10 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col gap-2">
+            <Button href={APP_STORE_URL} variant="primary" external className="w-full">
+              Uygulamayı indir
+            </Button>
             <Button href={ROUTES.partner} variant="outline-light" className="w-full">
               Partner ol
             </Button>
