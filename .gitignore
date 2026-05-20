@@ -20,6 +20,8 @@
 
 # misc
 .DS_Store
+bookieappweb-push.bundle
+/masaustu-bookieappweb/
 *.pem
 
 # debug

@@ -1,15 +1,20 @@
 #!/bin/bash
-# Masaüstüne push için kod kopyası oluşturur
+# Masaüstüne push için kod kopyası oluşturur (.git dahil)
 
+set -euo pipefail
 KAYNAK="$(cd "$(dirname "$0")" && pwd)"
 HEDEF="$HOME/Desktop/bookieappweb"
 
-mkdir -p "$HEDEF"
-rsync -a --delete \
-  --exclude 'node_modules' \
-  --exclude '.next' \
-  --exclude 'node_modules/.cache' \
-  "$KAYNAK/" "$HEDEF/"
+rm -rf "$HEDEF"
+git clone --quiet "$KAYNAK" "$HEDEF"
 
-echo "Kopyalandı: $HEDEF"
-echo "Push: cd $HEDEF && git push -u origin main"
+COMMIT="$(git -C "$HEDEF" log -1 --oneline 2>/dev/null || echo '—')"
+echo ""
+echo "✓ Kopyalandı: $HEDEF"
+echo "  Son commit: $COMMIT"
+echo ""
+echo "GitHub push:"
+echo "  cd $HEDEF"
+echo "  npm install"
+echo "  git push -u origin main"
+echo ""
