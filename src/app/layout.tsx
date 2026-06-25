@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
-import { Navbar } from "@/components/ui/Navbar";
-import { Footer } from "@/components/landing/Footer";
-import { BRAND } from "@/lib/constants";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-playfair",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
+const siteUrl = "https://bookieapp.com.tr";
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — Premium mekân rezervasyonu`,
+  metadataBase: new URL(siteUrl),
+  title: "Bookie Digital Technologies | Reservation, Appointment & CRM Systems",
   description:
-    "Bookie App ile seçilmiş premium mekânlarda rezervasyon. İstersen Bookie Pay ile ödeyerek indirim fırsatlarından yararlan.",
+    "Oteller, sosyal mekanlar ve klinikler için rezervasyon, randevu ve CRM odaklı dijital ürünler geliştiriyoruz.",
+  openGraph: {
+    title: "Bookie Digital Technologies | Reservation, Appointment & CRM Systems",
+    description:
+      "Oteller, sosyal mekanlar ve klinikler için rezervasyon, randevu ve CRM odaklı dijital ürünler geliştiriyoruz.",
+    url: siteUrl,
+    locale: "tr_TR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -29,12 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`${playfair.variable} ${dmSans.variable}`}>
-      <body className="antialiased">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-      </body>
+    <html lang="tr" className={inter.variable}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

@@ -3,16 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "dev:clean": "npm run clean && next dev --turbopack",
+    "dev": "WATCHPACK_POLLING=true next dev -H 127.0.0.1",
+    "dev:turbo": "next dev --turbopack -H 127.0.0.1",
+    "dev:clean": "npm run clean && next dev -H 127.0.0.1",
     "dev:fresh": "bash scripts/dev-fresh.sh",
     "build": "next build",
     "build:clean": "npm run clean && next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
+    "start:prod": "npm run build && next start -H 127.0.0.1",
     "lint": "next lint",
     "clean": "rm -rf .next node_modules/.cache"
   },
   "dependencies": {
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
